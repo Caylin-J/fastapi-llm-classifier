@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "fastapi-llm-classifier",
+    "_postman_id": "c6f9e6c6-8f0a-4c8e-8b23-5f7b0d2fabcd",
+    "description": "Postman collection for FastAPI LLM Classifier",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Classify (IMDB Positive)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"task\": \"imdb_sentiment\", \"text\": \"I loved this movie!\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/classify",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "classify"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Classify (Amazon Electronics)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"task\": \"amazon_category\", \"text\": \"This phone is great\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/classify",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "classify"
+          ]
+        }
+      }
+    }
+  ]
+}

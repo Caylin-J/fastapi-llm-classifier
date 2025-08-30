@@ -1,0 +1,17 @@
+provider: mock  # mock | openai (env PROVIDER can override)
+
+tasks:
+  imdb_sentiment:
+    labels: [negative, positive]
+    prompt_template: |
+      You are a sentiment classifier. Return only one token: "positive" or "negative".
+      Also provide a one-sentence explanation of your decision.
+      Text: "{text}"
+      Answer:
+  amazon_category:
+    labels: [electronics, books, clothing, home, other]
+    prompt_template: |
+      You are a product category classifier. Choose exactly one of: electronics, books, clothing, home, other.
+      Provide a short explanation for your choice.
+      Review: "{text}"
+      Category:

@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    environment:
+      - APP_CONFIG_PATH=/app/config/config.yaml
+      - PROVIDER=mock
+    ports:
+      - "8000:8000"
